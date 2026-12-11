@@ -37,6 +37,9 @@ Tout le barème et ces règles se règlent par saison dans *Saison & règles*.
 
 ## Structure
 
+Les fichiers CSS/JS sont appelés avec un suffixe `?v=N` (dans `index.html`, et pour `demo.js` dans `js/app.js`) :
+l'augmenter à chaque mise en ligne pour que les navigateurs ne gardent pas l'ancienne version en cache.
+
 | Fichier | Rôle |
 |---|---|
 | `index.html`, `css/app.css` | page et styles |

@@ -634,7 +634,7 @@
       if (window.PtsDemo) return appliquer();
       // Chargé à la demande : le jeu de démonstration n'alourdit pas l'ouverture de l'application.
       const script = document.createElement('script');
-      script.src = 'js/demo.js';
+      script.src = 'js/demo.js?v=2';
       script.onload = appliquer;
       script.onerror = () => alert('Impossible de charger le jeu de démonstration (js/demo.js).');
       document.head.appendChild(script);

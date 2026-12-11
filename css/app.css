@@ -114,6 +114,7 @@ ul.inconnus button { padding: 1px 8px; font-size: 12px; margin-left: 4px; }
 .badge.ok { background: var(--vert-clair); color: var(--vert); }
 .badge.info { background: var(--bleu-clair); color: var(--bleu); }
 .badge.alerte { background: #fde8d4; color: #a14a07; }
+.badge.demo { background: var(--orange); color: #fff; }
 .medaille { font-size: 15px; line-height: 1; }
 .medaille.m1 { color: #d4a017; } .medaille.m2 { color: #9aa3ad; } .medaille.m3 { color: #b0713a; }
 

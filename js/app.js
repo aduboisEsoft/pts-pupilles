@@ -121,9 +121,9 @@
     document.querySelectorAll('nav [data-vue]').forEach(b => b.classList.toggle('actif', b.dataset.vue === etat.vue));
     const ind = document.getElementById('etat-sauvegarde');
     const aExporter = donnees.modifieLe && (!donnees.exporteLe || donnees.exporteLe < donnees.modifieLe);
-    ind.innerHTML = aExporter
+    ind.innerHTML = (donnees.demo ? '<span class="badge demo" title="Noms, licences et dates de naissance fictifs">Démonstration</span> ' : '') + (aExporter
       ? '<button class="lien alerte" data-action="aller" data-vue="sauvegarde">● Modifications non exportées</button>'
-      : '<span class="discret">Enregistré dans ce navigateur</span>';
+      : '<span class="discret">Enregistré dans ce navigateur</span>');
   }
 
   // ---------- Classement individuel ----------
@@ -172,7 +172,7 @@
       <p class="aide">Total des <strong>${r.nbRetenues} meilleures</strong> courses, classement à partir de <strong>${r.minCourses} courses</strong>.
         Points <span class="pts retenu">retenus</span> et <span class="pts ecarte">non retenus</span>.
         <span class="medaille m1">●</span> = podium récompensé (licencié d'un club des Pays de la Loire).</p>
-      ${etapes.length ? '' : '<p class="vide">Aucun résultat saisi pour cette saison. Commencez par l\'onglet <a href="#" data-action="aller" data-vue="etapes">Étapes</a>.</p>'}
+      ${etapes.length ? '' : '<p class="vide">Aucun résultat saisi pour cette saison. Commencez par l\'onglet <a href="#" data-action="aller" data-vue="etapes">Étapes</a>, ou <a href="#" data-action="charger-demo">chargez la démonstration</a> (saison 2026, noms fictifs).</p>'}
       <h2 class="imprime-seul">${esc(s.nom)} – classement ${etat.sexe === 'F' ? 'filles' : 'garçons'}</h2>
       <div class="tableau"><table class="classement">${entete}<tbody>
         ${classes.map(a => ligne(a, true)).join('') || `<tr><td colspan="${5 + etapes.length}" class="vide">Personne n'est encore classé.</td></tr>`}
@@ -484,6 +484,12 @@
         <button class="danger" data-action="reinitialiser">Tout effacer</button>
       </div>
       <p class="aide">Ouvrir une sauvegarde remplace toutes les données de ce navigateur (toutes saisons).</p>
+    </section>
+    <section class="formulaire">
+      <h2>Démonstration</h2>
+      <p>Charge les résultats réels de la saison 2026 (15 étapes) avec des <strong>noms, licences et dates de naissance fictifs</strong>,
+        pour essayer l'application ou la présenter. Les données actuelles de ce navigateur sont remplacées.</p>
+      <div class="barre"><button data-action="charger-demo">Charger la démonstration</button></div>
     </section>`;
   }
 
@@ -615,6 +621,23 @@
       localStorage.setItem(CLE_STOCKAGE, JSON.stringify(donnees));
       telecharger(`pts-sauvegarde-${aujourdhui()}.json`, JSON.stringify(donnees, null, 1), 'application/json');
       rendre();
+    },
+    'charger-demo': () => {
+      const vide = donnees.saisons.every(s => !s.licencies.length && s.etapes.every(e => !e.resultats.length));
+      if (!vide && !donnees.demo && !confirm('Remplacer les données de ce navigateur par la démonstration ? Exportez d\'abord une sauvegarde si besoin.')) return;
+      const appliquer = () => {
+        donnees = normaliser(cloner(window.PtsDemo));
+        localStorage.setItem(CLE_STOCKAGE, JSON.stringify(donnees));
+        etat.etapeId = null; etat.vue = 'individuel';
+        rendre();
+      };
+      if (window.PtsDemo) return appliquer();
+      // Chargé à la demande : le jeu de démonstration n'alourdit pas l'ouverture de l'application.
+      const script = document.createElement('script');
+      script.src = 'js/demo.js';
+      script.onload = appliquer;
+      script.onerror = () => alert('Impossible de charger le jeu de démonstration (js/demo.js).');
+      document.head.appendChild(script);
     },
     reinitialiser: () => {
       if (!confirm('Effacer toutes les données de ce navigateur et repartir de la saison vierge ? Exportez d\'abord une sauvegarde si besoin.')) return;

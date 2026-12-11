@@ -44,7 +44,9 @@ Tout le barème et ces règles se règlent par saison dans *Saison & règles*.
 | `js/import.js` | lecture des tableaux collés depuis Excel ou des CSV |
 | `js/app.js` | interface |
 | `js/defaut.js` | données de départ : saison 2027 (calendrier du règlement, clubs) |
+| `js/demo.js` | jeu de démonstration chargé à la demande : saison 2026 avec noms, licences et dates de naissance fictifs |
 | `outils/excel_vers_json.py` | conversion de `PTS_V3.xlsx` en sauvegarde JSON (saisons 2026 et 2027) |
+| `outils/anonymiser.js` | fabrique `js/demo.js` à partir d'une vraie sauvegarde |
 | `tests/verif.js` | compare les calculs à l'Excel d'origine |
 
 ## Reprise de l'Excel 2026
@@ -57,6 +59,18 @@ node tests/verif.js
 Puis, dans l'application : *Sauvegarde* → *Ouvrir une sauvegarde* → `donnees/pts-sauvegarde.json`.
 
 Le dossier `donnees/` contient des données personnelles de mineurs : il est exclu de git et ne doit pas être publié.
+
+## Démonstration
+
+*Sauvegarde* → *Charger la démonstration* (ou le lien sur le classement vide) charge les résultats 2026 avec des
+identités fictives : mêmes places, points, clubs et cas à vérifier que la vraie saison, mais noms, prénoms, licences et
+dates de naissance remplacés, et villes saisies pour les non-licenciés effacées. Pour le régénérer :
+
+```
+node outils/anonymiser.js donnees/pts-sauvegarde.json js/demo.js
+```
+
+Le script refuse d'écrire s'il retrouve une licence, une date de naissance ou un couple nom/prénom réel dans la sortie.
 
 `tests/verif.js` vérifie les 415 points d'étape (identiques à l'Excel). Les écarts restants avec la feuille
 « Classement final INDIV » viennent de l'Excel : points saisis à la main et périmés (La Baule), départage des

@@ -6,6 +6,7 @@ saisie des résultats d'étape, contrôle des licences, classements individuels 
 
 ## Utilisation
 
+- **En ligne** : https://aduboisesoft.github.io/pts-pupilles/ (GitHub Pages, mis à jour à chaque push sur `main`).
 - **Sur un poste** : double-cliquer sur `index.html` (Chrome, Edge ou Firefox). Aucun serveur ni installation.
 - **En ligne, gratuitement** : déposer le dossier tel quel sur n'importe quel hébergement statique
   (GitHub Pages, Netlify, Cloudflare Pages, l'espace web du club…). Il n'y a pas de build.
